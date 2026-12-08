@@ -1,7 +1,8 @@
-import { api } from "..";
+import { dataDto } from "@/types/data/data.type";
+import {api} from "..";
 
-export const dataController = {
-    getData: () => {
-        api.get('/eee')
+export const exController = {
+    data: () => {
+        return api.get<dataDto[]>('/hh')
     }
 }

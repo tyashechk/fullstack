@@ -1,4 +1,5 @@
 export type dataDto = {
-    id?: number,
-    title: string,
+    id?: number;
+    name: string;
+    age: number;
 }

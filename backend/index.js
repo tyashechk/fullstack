@@ -1,25 +1,22 @@
 import { createRequire } from "module";
 const require = createRequire(import.meta.url);
+const dataTest = require('./data/data.json');
 
 require('dotenv').config();
 
 const express = require("express");
-
-import { dataApiPattern } from "./src/api/_dataApiPattern.js";
-import { dataApiTodo } from "./src/api/_dataApiTodo.js";
 
 const PORT = process.env.PORT || 3001;
 
 const app = express();
 app.use(express.json());
 
-dataApiPattern(app);
 
-dataApiTodo(app);
 
 app.listen(PORT, () => {
 	console.log(`Server starting on port ${PORT}`);
 });
+
 
 app.get('/api', (req, res) => {
 	res.json({
@@ -27,8 +24,21 @@ app.get('/api', (req, res) => {
 	})
 });
 
+app.get('/rrr', (req, res) => {
+	res.json({
+		mess: 'priv'
+
+	})
+});
+
+
 app.get('/eee', (req, res) => {
 	res.json({
 		mess: 'hey'
 	})
+});
+
+app.get('/hh', (req, res) => {
+	res.json(dataTest.dataTest)
+
 });
